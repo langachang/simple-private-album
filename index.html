@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Modern Private Album</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <!-- LOGIN -->
+        <div class="form login-form active">
+            <h2>Welcome Back</h2>
+            <input type="text" id="loginUser" placeholder="Username">
+            <input type="password" id="loginPass" placeholder="Password">
+            <button onclick="login()">Login</button>
+            <p>Don't have an account?
+                <span onclick="toggleForm()">Register</span>
+            </p>
+        </div>
+
+        <!-- REGISTER -->
+        <div class="form register-form">
+            <h2>Create Account</h2>
+            <input type="text" id="registerUser" placeholder="Username">
+            <input type="password" id="registerPass" placeholder="Password">
+            <button onclick="register()">Register</button>
+            <p>Already have an account?
+                <span onclick="toggleForm()">Login</span>
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<!-- ALBUM -->
+<div class="album" id="album">
+     <h1 class="main-title">📸 PRIVATE PHOTO GALLERY</h1>
+    <div class="album-top">
+        <h3 id="welcomeText"></h3>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <input type="file" id="photoInput">
+    <button onclick="uploadPhoto()">Upload Photo</button>
+
+    <div class="gallery" id="gallery"></div>
+</div>
+ <!-- ALBUM -->
+    <div id="albumBox" class="card" style="display:none;">
+
+        <h1 class="main-title">📸 PRIVATE PHOTO GALLERY</h1>
+
+        <div class="top-bar">
+            <span id="welcomeText"></span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <div class="upload-section">
+            <input type="file" id="photoInput">
+            <button onclick="uploadPhoto()">Upload Photo</button>
+        </div>
+
+        <div id="gallery" class="gallery"></div>
+    </div>
+
+<!-- FULLSCREEN VIEW -->
+<div class="viewer" id="viewer" onclick="closeViewer()">
+    <img id="fullImg">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
